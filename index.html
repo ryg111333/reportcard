@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生素质报告单生成系统 - 使用帮助</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        /* 顶部区域 */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background: #f8f9fa;
+            border-bottom: 2px solid #667eea;
+            padding: 15px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar li {
+            margin: 0;
+        }
+
+        .navbar a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .navbar a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .navbar a:active {
+            transform: translateY(0);
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            display: flex;
+            min-height: 600px;
+        }
+
+        /* 左侧内容区域 */
+        .left-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            font-size: 20px;
+            margin: 20px 0 10px 0;
+        }
+
+        .section p {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .section ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .section li {
+            line-height: 2;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .feature-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .feature-box strong {
+            color: #667eea;
+        }
+
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 15px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #667eea;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* 右侧图片区域 */
+        .right-content {
+            width: 300px;
+            flex-shrink: 0;
+            background: #f8f9fa;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 300px;
+            min-height: 150px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+            color: #999;
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            display: block;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: box-shadow 0.3s;
+        }
+
+        .image-placeholder img:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-placeholder p {
+            margin: 5px 0;
+            text-align: center;
+        }
+
+        .image-placeholder a {
+            color: #667eea;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .image-placeholder a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .image-container {
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            display: block;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: box-shadow 0.3s;
+        }
+
+        .image-container img:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-caption {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 968px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .right-content {
+                padding-top: 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .navbar {
+                padding: 10px 20px;
+            }
+
+            .navbar ul {
+                gap: 8px 15px;
+            }
+
+            .navbar a {
+                font-size: 14px;
+                padding: 6px 12px;
+            }
+
+            .back-to-top {
+                width: 45px;
+                height: 45px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 20px;
+            }
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        /* 页脚样式 */
+        .footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer p {
+            margin: 10px 0;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .footer-divider {
+            width: 80%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 20px auto;
+        }
+
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .back-to-top:active {
+            transform: translateY(-2px);
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+    </style>
+    <script>
+        // 等待DOM加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 返回顶部功能
+            var backToTop = document.getElementById('backToTop');
+            
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.pageYOffset > 300) {
+                        backToTop.classList.add('show');
+                    } else {
+                        backToTop.classList.remove('show');
+                    }
+                });
+
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // 平滑滚动到锚点
+            document.querySelectorAll('.navbar a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        const offsetTop = targetElement.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部区域 -->
+        <div class="header">
+            <h1>学生素质报告单生成系统</h1>
+            <p>功能说明与使用指南</p>
+        </div>
+
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <ul>
+                <li><a href="#intro">系统简介</a></li>
+                <li><a href="#features">主要功能</a></li>
+                <li><a href="#steps">使用步骤</a></li>
+                <li><a href="#notes">注意事项</a></li>
+                <li><a href="#support">技术支持</a></li>
+            </ul>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <!-- 左侧：功能和使用介绍 -->
+            <div class="left-content">
+                <div class="section" id="intro">
+                    <h2>系统简介</h2>
+                    <p> &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp传统的学生成绩报告单或学生素质发展报告册都是纯手工填写，费时费力，实用性低，不符合现在教育手段及教育评价手段现代化的发展趋势，面临被淘汰。然而一张素质报告单留给学生的是对老师和学校的留念和记忆以及自己学生时代的回忆，是不可缺少也是其它东西不能替代的。学生素质报告单生成系统是一款专为学校设计的学生素质报告单管理工具，支持Excel数据导入、评语编辑、报告单预览和PDF生成打印等功能，还可以根据需要将系统生成的PDF报告单通过邮箱或社交软件发送给学生家长。系统操作简便，功能完善，能够大大提高报告单制作效率。</p>
+                </div>
+
+                <div class="section" id="features">
+                    <h2>主要功能</h2>
+                    
+                    <div class="feature-box">
+                        <h3>📊 Excel数据导入</h3>
+                        <p>支持从Excel文件导入学生成绩数据，自动识别学号、姓名、各科成绩等信息，快速批量处理学生成绩。</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <h3>✏️ 评语编辑与管理</h3>
+                        <p>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp提供丰富的评语模板库，支持按分类管理评语，可以快速选择和应用评语，也可以自定义编辑学生评语内容。最终评语区鼠标右键还可快捷插入评语。</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <h3>👁️ 报告单预览</h3>
+                        <p>在生成PDF之前，可以预览报告单效果，确保内容正确无误后再进行打印或保存。</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <h3>📄 PDF生成与打印</h3>
+                        <p>支持批量生成学生素质报告单PDF文件，可以自定义边框样式、背景图片等，满足不同学校的个性化需求。</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <h3>⚙️ 系统设置</h3>
+                        <p>灵活的系统配置功能，包括：</p>
+                        <ul>
+                            <li>学校名称和Logo设置</li>
+                            <li>教师姓名和签章管理（支持4个职位）</li>
+                            <li>边框样式和背景颜色自定义</li>
+                            <li>PDF背景图片设置</li>
+                            <li>文件路径配置</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-box">
+                        <h3>🌟 拓展功能</h3>
+                        <p>报告单的背面可以打印学校介绍、招生简章、班级合影,校训、学生守则等内容，使报告单具有更多的附加价值。</p>
+                    </div>
+                </div>
+
+                <div class="section" id="steps">
+                    <h2>使用步骤</h2>
+                    <ol class="step-list">
+                        <li>
+                            <strong>登录系统</strong><br>
+                            启动程序后，使用管理员账号和密码登录系统。
+                        </li>
+                        <li>
+                            <strong>系统设置</strong><br>
+                            点击"系统设置"按钮，配置学校名称、Logo、教师信息、签章等基本设置。
+                        </li>
+                        <li>
+                            <strong>导入Excel数据</strong><br>
+                            在系统设置中指定Excel文件路径，系统会自动读取学生成绩数据。
+                        </li>
+                        <li>
+                            <strong>编辑评语</strong><br>
+                            点击"评语编辑"按钮，为每个学生选择或编辑评语内容。可以使用评语模板快速选择，也可以自定义编辑。
+                        </li>
+                        <li>
+                            <strong>生成报告单</strong><br>
+                            点击"生成报告单"按钮，选择要生成的学生范围（全部或指定学号范围），系统会自动生成PDF文件。
+                        </li>
+                        <li>
+                            <strong>预览和打印</strong><br>
+                            生成完成后，可以预览报告单效果，确认无误后进行打印或保存。
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="section" id="notes">
+                    <h2>注意事项</h2>
+                    <ul>
+                        <li>Excel文件格式需符合系统要求，包含学号、姓名、各科成绩等必要字段，期中、期未的考试科目设置要一致，一个学号只能对应唯一的一个学生，报告单文件名没有限制。</li>
+                        <li>成绩表中考试科目的总数不要超过12个，总字数也不要超过24个字,否则可能引起PDF报告单排版和显示混乱。</li>
+                        <li>报告单考试科目成绩支持分数（数字）、等级如A、B、C、D、空、或者诸如“缺考”等多种数据类型。</li>
+	       <li>生成PDF前请确保所有设置已正确配置，特别是文件路径和显示选项。</li>
+	       <li>所用图片文件保存在程序同目录中的images文件夹中，评语保存在student_comments.csv文件中，评语模板保存在templates文件夹中，系统配置保存在settings.json配置文件中，注意备份和保管这四个文件夹或文件。</li>
+                        <li>给家长的信的内容可以在系统设置界面中修改，但是不要改动或者删除其中的{student_data.get('姓名', '')}，包括括号，这部分是代表学生的姓名。</li>
+	       <li>_internal文件夹里的学校名称enc文件不能修改也不能删除,否则不能正确生成学校名称。</li>
+	       <li>图片文件（Logo、个人签章、学校公章、二维码、背景图等）支持JPG或PNG格式。</li>
+                        <li>生成PDF前请确保所有设置已正确配置，特别是文件路径和显示选项。</li>
+	       <li>可自动将分数转换为等第。若需将分数成绩转换为等第，成绩表中应提供分数设置工作表单，且工作表名一定要是“分数设置”，以提供各科满分数据。支持中文等第如“优秀”、“良好”等及英文等第如“A”、“B”等。</li>
+	       <li>在系统设置里或者settings.json配置文件中进行修改后一定保存。</li>
+                        <li>初始用户名一般是admin，密码是 123456，或者都为空，如果忘记了密码，可到settings.json配置文件中查看。</li>
+ 	       <li>软件提供绿色免安装版本,只需要将程序及其它文件拷贝到电脑上就可以打开运行,也可以右键添加桌面快捷方式，使用时从桌面上打开。</li>
+                    </ul>
+                </div>
+
+                <div class="section" id="support">
+                    <h2>技术支持</h2>
+                    <p>如在使用过程中遇到问题，或有任何建议和意见，欢迎通过以下方式联系我们：</p>
+                    <p style="margin-top: 10px;">
+                        <span class="highlight">联系邮箱：</span> 479251877@qq.com
+                    </p>
+                    <p style="margin-top: 10px; color: #666; font-size: 14px;">
+                        我们会及时回复您的问题，感谢您的使用！
+                    </p>
+                </div>
+            </div>
+
+            <!-- 右侧：图片展示区域 -->
+            <div class="right-content">
+                <div class="image-placeholder">
+                    
+                    <div style="text-align: center;">
+                        
+                        <p>传统成绩报告单</p>
+                        <div><img src="images/2.jpg" alt="传统成绩报告单" style="max-width:100%; height:auto;"></div>
+                        <p><a href="images/2.jpg" target="_blank" style="color: #667eea; text-decoration: underline;">点击看大图</a></p>
+                    </div>
+                    <div style="text-align: center;">
+                        
+                        <p>本系统制作的报告单</p>
+                        <div><img src="images/3.png" alt="本系统制作的报告单" style="max-width:100%; height:auto;"></div>
+                        <p><a href="images/3.png" target="_blank" style="color: #667eea; text-decoration: underline;">点击看大图</a></p>
+                    </div>
+                    <div style="text-align: center;">
+                        
+                        <p>带虚线边框报告单</p>
+                        <div><img src="images/4.png" alt="带虚线边框报告单" style="max-width:100%; height:auto;"></div>
+                        <p><a href="images/4.png" target="_blank" style="color: #667eea; text-decoration: underline;">点击看大图</a></p>
+                    </div>
+
+                     <div style="text-align: center;">
+                        
+                        <p>带背景图报告单</p>
+                        <div><img src="images/5.jpg" alt="带背景图报告单" style="max-width:100%; height:auto;"></div>
+                        <p><a href="images/5.jpg" target="_blank" style="color: #667eea; text-decoration: underline;">点击看大图</a></p>
+                    </div>
+
+	    <div style="text-align: center;">
+                        
+                        <p>系统配置</p>
+                        <div><img src="images/9.jpg" alt="系统配置" style="max-width:100%; height:auto;"></div>
+                        <p><a href="images/9.jpg" target="_blank" style="color: #667eea; text-decoration: underline;">点击看大图</a></p>
+                    </div>
+                    <div style="text-align: center;">
+                        <p>评语编辑</p>
+                        <div><img src="images/10.jpg" alt="评语编辑" style="max-width:100%; height:auto;"></div>
+                        <p><a href="images/10.jpg" target="_blank" style="color: #667eea; text-decoration: underline;">点击看大图</a></p>
+                    </div>
+                    <div style="text-align: center;">
+                        <p>成绩表模板</p>
+                        <div><img src="images/15.jpg" alt="成绩表模板" style="max-width:100%; height:auto;"></div>
+                        <p><a href="images/15.jpg" target="_blank" style="color: #667eea; text-decoration: underline;">点击看大图</a></p>
+                    </div>
+
+                   <div style="text-align: center;">
+                        <p>报告单背面利用</p>
+                        <div><img src="images/back.png" alt="报告单背面利用" style="max-width:100%; height:auto;"></div>
+                        <p><a href="images/back.png" target="_blank" style="color: #667eea; text-decoration: underline;">点击看大图</a></p>
+                    </div>
+                </div>
+
+                
+
+                
+                </div>
+
+                <!-- 如果需要显示实际图片，可以使用以下格式：
+                <div class="image-container">
+                    <img src="images/main_interface.png" alt="系统主界面">
+                    <div class="image-caption">系统主界面</div>
+                </div>
+                -->
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+         <div class="footer">
+            <div class="footer-content">
+                <p><strong>学生素质报告单生成系统</strong></p>
+                <p>版本号: 1.0 | Copyright © 2024 版权所有</p>
+                
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" id="backToTop" title="返回顶部">↑</button>
+</body>
+</html>
+
